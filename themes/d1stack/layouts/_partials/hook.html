@@ -1,0 +1,9 @@
+{{- /*
+  Ananke-style hook point. Usage:
+    partials.Include "hook.html" (dict "hook" "body-end" "context" .)
+  Renders layouts/_partials/hooks/<hook>.html from the site or theme if it exists.
+*/ -}}
+{{- $name := printf "hooks/%s.html" .hook -}}
+{{- if templates.Exists (printf "_partials/%s" $name) -}}
+  {{- partials.Include $name .context -}}
+{{- end -}}

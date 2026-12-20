@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="block">
+  {{ with .Params.eyebrow }}<div class="eyebrow">{{ . }}</div>{{ end }}
+  <div class="accrule"></div>
+  <h1 class="h2">{{ .Title }}</h1>
+  {{ with .Params.lead }}<p class="lead sub">{{ . }}</p>{{ end }}
+  <div class="content body">{{ .Content }}</div>
+</section>
+{{ end }}

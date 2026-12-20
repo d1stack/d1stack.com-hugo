@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="block">
+  {{ with .Params.eyebrow }}<div class="eyebrow">{{ . }}</div>{{ end }}
+  <div class="accrule"></div>
+  <h1 class="h2">{{ .Title }}</h1>
+  {{ with .Content }}<div class="content body">{{ . }}</div>{{ end }}
+  {{- with .Pages }}
+  <div class="grid">
+    {{- range $i, $p := . }}
+    <div class="item">
+      <div class="num">{{ printf "%02d" (add $i 1) }}</div>
+      <h3><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>
+      {{ with $p.Description }}<p class="small">{{ . }}</p>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+</section>
+{{ end }}

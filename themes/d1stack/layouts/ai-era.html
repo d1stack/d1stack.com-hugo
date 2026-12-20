@@ -1,0 +1,71 @@
+{{ define "main" }}
+<section class="block">
+  <div class="eyebrow">{{ .Params.eyebrow }}</div>
+  <div class="accrule"></div>
+  <h1 class="h2">{{ .Title }}</h1>
+  {{ with .Params.tagline }}<p class="h3 tagline">{{ . }}</p>{{ end }}
+
+  <div class="two divided">
+    <div>
+      {{- range .Params.intro }}
+      <p class="body">{{ . }}</p>
+      {{- end }}
+    </div>
+    {{- with .Params.provides }}
+    <div>
+      <div class="mono label">{{ upper .label }}</div>
+      <div class="matrix bare">
+        {{- range .items }}<span>{{ . }}</span>{{ end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+
+  {{ with .Params.statement }}<p class="statement closing">{{ . }}</p>{{ end }}
+</section>
+
+{{- with .Params.metaphor }}
+<section class="block tight">
+  <div class="metaphor">
+    <div class="photo">
+      {{- with resources.Get .image }}
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.metaphor.alt }}" loading="lazy">
+      {{- end }}
+    </div>
+    <div>
+      <div class="eyebrow">{{ .eyebrow }}</div>
+      <div class="accrule"></div>
+      <h2 class="h3">{{ .title }}</h2>
+      {{- range .paragraphs }}
+      <p class="body">{{ . }}</p>
+      {{- end }}
+      <p class="statement">{{ .statement }}</p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with .Params.practices }}
+<section class="block tight">
+  <div class="eyebrow">{{ .eyebrow }}</div>
+  <h2 class="h3 subhead">{{ .title }}</h2>
+  <div class="grid">
+    {{- range $i, $p := .items }}
+    <div class="item{{ if eq $i 0 }} on{{ end }}">
+      <div class="num{{ if eq $i 0 }} on{{ end }}">{{ printf "%02d" (add $i 1) }}</div>
+      <h3>{{ $p.title }}</h3>
+      <p class="small">{{ $p.text }}</p>
+    </div>
+    {{- end }}
+  </div>
+
+  {{- with .motto }}
+  <div class="two divided lg">
+    <p class="h3 motto">{{ delimit .lines "<br>" | safeHTML }}</p>
+    <p class="body">{{ .body }}</p>
+  </div>
+  {{- end }}
+</section>
+{{- end }}
+{{ .Content }}
+{{ end }}

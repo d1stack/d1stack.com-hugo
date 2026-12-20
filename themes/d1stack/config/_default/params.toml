@@ -1,0 +1,14 @@
+# Theme defaults. Override any of these in the site's hugo.toml [params].
+wordmark = "D1STACK"
+email = "hello@d1stack.com"
+domain = "d1stack.com"
+
+# Client-side language routing on the default-language home page.
+# Maps a browser language code to a site language.
+[langRedirect]
+enabled = true
+storageKey = "d1s-lang"
+[langRedirect.map]
+fi = "fi"
+ru = "ru"
+be = "ru"

@@ -1,0 +1,7 @@
+# Hugo build output and generated resource cache
+/public/
+/resources/_gen/
+
+# Hugo build lock and generated statistics
+/.hugo_build.lock
+/hugo_stats.json

@@ -1,0 +1,59 @@
+{{- /* Resolve old section bookmarks after choosing the homepage language. */ -}}
+{{- $cfg := site.Params.langRedirect -}}
+{{- if .IsHome -}}
+{{- $map := dict -}}
+{{- range $code, $target := $cfg.map -}}
+  {{- $map = merge $map (dict $code $target) -}}
+{{- end -}}
+{{- $homes := dict -}}
+{{- $sections := dict -}}
+{{- range $.AllTranslations -}}
+  {{- $homes = merge $homes (dict .Lang .RelPermalink) -}}
+  {{- $routes := dict "who" .RelPermalink -}}
+  {{- $sections = merge $sections (dict .Lang $routes) -}}
+{{- end -}}
+  {{- range $hash, $ref := dict "what" "what-we-do" "how" "how-we-work" "ai" "ai-era" -}}
+    {{- with $.Site.GetPage $ref -}}
+      {{- range .AllTranslations -}}
+        {{- $sections = merge $sections (dict .Lang (dict $hash .RelPermalink)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+    <script>
+    (function () {
+      var BASE = {{ .RelPermalink }};
+      var MAP = {{ $map | jsonify | safeJS }};
+      var HOMES = {{ $homes | jsonify | safeJS }};
+      var DEF = {{ hugo.Sites.Default.Language.Name }};
+      var KEY = {{ $cfg.storageKey }};
+      var path = location.pathname;
+      if (path !== BASE && path !== BASE + 'index.html') return;
+      function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      function load() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function preferredLanguage() {
+        var forced = location.search.match(/[?&]lang=([a-z-]+)/i);
+        if (forced) { save(forced[1].toLowerCase().split('-')[0]); return DEF; }
+        var target = load();
+        if (!target) {
+          var list = navigator.languages || [navigator.language || ''];
+          for (var i = 0; i < list.length; i++) {
+            var code = String(list[i]).toLowerCase().split('-')[0];
+            if (code === DEF) { target = DEF; break; }
+            if (MAP[code]) { target = MAP[code]; break; }
+          }
+        }
+        if (target && MAP[target]) target = MAP[target];
+        return target && HOMES[target] ? target : DEF;
+      }
+      var routes = {{ $sections | jsonify | safeJS }};
+      var lang = {{ .Lang }};
+      if (lang === DEF && {{ $cfg.enabled }}) lang = preferredLanguage();
+      var section = location.hash.slice(1);
+      if (Object.prototype.hasOwnProperty.call(routes[lang], section)) {
+        location.replace(routes[lang][section] + location.search);
+      } else if (HOMES[lang] !== BASE) {
+        location.replace(HOMES[lang] + location.search + location.hash);
+      }
+    })();
+    </script>
+{{- end -}}

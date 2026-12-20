@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default site.Language.Name }}"
+  {{- with site.Params.langRedirect }}{{ if .enabled }} data-lang-key="{{ .storageKey }}"{{ end }}{{ end }}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{- partials.Include "head/lang-redirect.html" . }}
+    <title>{{ block "title" . }}{{ partials.Include "head/title.html" . }}{{ end }}</title>
+    {{- partials.Include "head/meta.html" . }}
+    {{- partials.IncludeCached "head/fonts.html" . }}
+    {{- partials.IncludeCached "head/styles.html" . }}
+    {{- block "head" . }}{{ end }}
+    {{- partials.Include "hook.html" (dict "hook" "head-end" "context" .) }}
+  </head>
+  <body class="is-{{ .Kind }}{{ with .Layout }} layout-{{ . }}{{ end }}">
+    {{- partials.Include "hook.html" (dict "hook" "body-start" "context" .) }}
+    <div class="shell">
+      {{ block "header" . }}{{ partials.Include "rail.html" . }}{{ end }}
+      <main id="main">
+        {{- partials.Include "hook.html" (dict "hook" "main-before" "context" .) }}
+        {{ block "main" . }}{{ end }}
+        {{- if .Params.cta }}{{ partials.Include "cta.html" . }}{{ end }}
+        {{- partials.Include "hook.html" (dict "hook" "main-after" "context" .) }}
+      </main>
+    </div>
+    {{ block "footer" . }}{{ end }}
+    {{- partials.IncludeCached "scripts.html" . }}
+    {{- partials.Include "hook.html" (dict "hook" "body-end" "context" .) }}
+  </body>
+</html>

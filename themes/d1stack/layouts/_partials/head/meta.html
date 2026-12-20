@@ -1,0 +1,21 @@
+{{- $desc := .Description | default site.Params.description -}}
+{{- with $desc }}
+    <meta name="description" content="{{ . }}">
+{{- end }}
+    {{ hugo.Generator }}
+{{- if and hugo.IsProduction (not .Params.private) }}
+    <meta name="robots" content="index, follow">
+{{- else }}
+    <meta name="robots" content="noindex, nofollow">
+{{- end }}
+    <link rel="canonical" href="{{ .Params.canonicalUrl | default .Permalink }}">
+{{- range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range .AllTranslations }}
+  {{- if eq .Lang hugo.Sites.Default.Language.Name }}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{- end }}
+{{- end }}
+    {{ partial "opengraph.html" . }}
+    {{ partial "twitter_cards.html" . }}

@@ -1,0 +1,13 @@
+{{- /* Closing call to action. Text from site.Params.cta (per language). */ -}}
+{{- with site.Params.cta }}
+<div class="block dark cta">
+  <div class="accrule flush"></div>
+  <h2 class="h2">{{ .title }}</h2>
+  <p class="lead">{{ .lead }}</p>
+  <div class="contact">
+    <span class="c-label">{{ T "discussProject" }}</span>
+    {{ with site.Params.domain }}<a class="c-site" href="https://{{ . }}">{{ . }}</a>{{ end }}
+    {{ with site.Params.email }}<a class="c-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+  </div>
+</div>
+{{- end }}

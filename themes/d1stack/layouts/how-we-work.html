@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- $stages := .Params.stages | default slice }}
+{{- $last := sub (len $stages) 1 }}
+<section class="block">
+  <div class="eyebrow">{{ .Params.eyebrow }}</div>
+  <div class="accrule"></div>
+  <h1 class="h2">{{ .Title }}</h1>
+  {{ with .Params.lead }}<p class="lead sub">{{ . }}</p>{{ end }}
+
+  {{- with $stages }}
+  <div class="path">
+    <div class="line"></div>
+    <ol>
+      {{- range $i, $s := . }}
+      <li class="{{ if modBool $i 2 }}up{{ else }}down{{ end }}{{ if or (eq $i 0) (eq $i $last) }} on{{ end }}"><b></b><div><div class="num{{ if eq $i 0 }} on{{ end }}">{{ printf "%02d" (add $i 1) }}</div><div class="nm">{{ $s.title }}</div>{{ with $s.tag }}<div class="tag">{{ . }}</div>{{ end }}</div></li>
+      {{- end }}
+    </ol>
+  </div>
+  {{- end }}
+</section>
+
+{{- range $g, $group := .Params.groups }}
+{{- $size := $group.size | default 3 }}
+{{- $start := mul $g $size }}
+<section class="block tight">
+  <div class="eyebrow">{{ $group.eyebrow }}</div>
+  <h2 class="h3 subhead">{{ $group.title }}</h2>
+  <div class="grid">
+    {{- range $j, $s := first $size (after $start $stages) }}
+    {{- $i := add $start $j }}
+    <div class="stage{{ if eq $i 0 }} on{{ end }}">
+      <div class="num{{ if eq $i 0 }} on{{ end }}">{{ printf "%02d" (add $i 1) }}</div>
+      {{ with $s.icon }}{{ partials.Include "icon.html" . }}{{ end }}
+      <div class="ttl">{{ $s.title }}</div>
+      <p class="small">{{ $s.text }}</p>
+      {{- with $s.output }}
+      <div class="output"><div class="lbl">{{ upper (T "output") }} &rarr;</div><div class="val">{{ . }}</div></div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+{{ .Content }}
+{{ end }}

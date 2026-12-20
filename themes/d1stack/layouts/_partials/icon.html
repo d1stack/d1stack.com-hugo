@@ -1,0 +1,18 @@
+{{- /* Inline line icons. Usage: partials.Include "icon.html" "who" */ -}}
+{{- $paths := dict
+  "who"       `<circle cx="9.5" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.4a3 3 0 010 5.2M17 14.4c2 1 3.5 2.9 3.5 5.6"/>`
+  "what"      `<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>`
+  "how"       `<rect x="3" y="4" width="6" height="5"/><rect x="15" y="15" width="6" height="5"/><path d="M9 6.5h6a3 3 0 013 3v5.5"/>`
+  "ai"        `<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>`
+  "document"  `<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/>`
+  "blocks"    `<rect x="3" y="4" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/><path d="M11 7.5h10v5.5M7 11v9h6"/>`
+  "code"      `<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>`
+  "check"     `<path d="M4 12l5 5L20 6"/><path d="M4 5h8M4 19h5"/>`
+  "gauge"     `<path d="M3 20a9 9 0 0118 0"/><path d="M12 20l5-6"/><path d="M3 20h18"/>`
+  "launch"    `<path d="M12 21V5"/><path d="M6 11l6-6 6 6"/><path d="M4 21h16"/>`
+-}}
+{{- with index $paths . -}}
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true">{{ . | safeHTML }}</svg>
+{{- else -}}
+  {{- warnf "icon.html: unknown icon %q" . -}}
+{{- end -}}

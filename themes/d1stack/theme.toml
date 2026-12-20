@@ -1,0 +1,6 @@
+name = "D1stack"
+description = "Left-rail, multi-page, multilingual company theme for D1stack. Structure follows the Ananke theme's conventions."
+homepage = "https://d1stack.com"
+tags = ["company", "multilingual", "sidebar"]
+features = ["left rail navigation", "multilingual", "language auto-redirect"]
+min_version = "0.146.0"

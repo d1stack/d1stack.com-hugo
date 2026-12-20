@@ -1,0 +1,14 @@
+{{- /* Links to this page in every language (falls back to that language's home). */ -}}
+{{- $page := . -}}
+{{- if hugo.IsMultilingual }}
+<div class="langs" aria-label="{{ T "languages" }}">
+  {{- range hugo.Sites }}
+    {{- $lang := .Language.Name }}
+    {{- $target := "" }}
+    {{- range $page.AllTranslations }}{{ if eq .Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
+    {{- $href := "" }}
+    {{- if $target }}{{ $href = $target.RelPermalink }}{{ else }}{{ $href = (printf "/%s/" $lang | relLangURL) }}{{ end }}
+  <a href="{{ $href }}" hreflang="{{ $lang }}" lang="{{ $lang }}" data-lang="{{ $lang }}"{{ if eq $lang $page.Lang }} aria-current="true"{{ end }}>{{ upper $lang }}</a>
+  {{- end }}
+</div>
+{{- end }}

@@ -1,0 +1,112 @@
+baseURL = 'https://d1stack.com/'
+title = 'D1stack'
+theme = 'd1stack'
+
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+disableKinds = ['taxonomy', 'term', 'RSS']
+enableRobotsTXT = true
+
+[params]
+wordmark = 'D1STACK'
+email = 'hello@d1stack.com'
+domain = 'd1stack.com'
+
+# ---------------------------------------------------------------- English
+[languages.en]
+languageName = 'English'
+locale = 'en'
+weight = 1
+[languages.en.params]
+tagline = 'Senior engineering for complex digital platforms'
+description = 'D1stack is a small engineering team building and modernising complex digital platforms, from requirements and architecture to implementation, testing and production.'
+[languages.en.params.cta]
+title = 'Build the right system before building the system right.'
+lead = 'If you have a platform to build, modernise or integrate, we can start with the requirements.'
+
+[[languages.en.menus.main]]
+name = 'Who we are'
+pageRef = '/'
+weight = 10
+params = { num = '01', icon = 'who' }
+[[languages.en.menus.main]]
+name = 'What we do'
+pageRef = '/what-we-do'
+weight = 20
+params = { num = '02', icon = 'what' }
+[[languages.en.menus.main]]
+name = 'How we work'
+pageRef = '/how-we-work'
+weight = 30
+params = { num = '03', icon = 'how' }
+[[languages.en.menus.main]]
+name = 'AI era'
+pageRef = '/ai-era'
+weight = 40
+params = { num = '04', icon = 'ai' }
+
+# ---------------------------------------------------------------- Finnish
+[languages.fi]
+languageName = 'Suomi'
+locale = 'fi'
+weight = 2
+[languages.fi.params]
+tagline = 'Vaativien digitaalisten alustojen insinöörityötä'
+description = 'D1stack on pieni insinööritiimi, joka rakentaa ja uudistaa vaativia digitaalisia alustoja vaatimuksista ja arkkitehtuurista toteutukseen, testaukseen ja tuotantoon.'
+[languages.fi.params.cta]
+title = 'Rakenna oikea järjestelmä ennen kuin rakennat järjestelmän oikein.'
+lead = 'Jos sinulla on alusta rakennettavana, uudistettavana tai integroitavana, aloitamme vaatimuksista.'
+
+[[languages.fi.menus.main]]
+name = 'Keitä olemme'
+pageRef = '/'
+weight = 10
+params = { num = '01', icon = 'who' }
+[[languages.fi.menus.main]]
+name = 'Mitä teemme'
+pageRef = '/what-we-do'
+weight = 20
+params = { num = '02', icon = 'what' }
+[[languages.fi.menus.main]]
+name = 'Miten työskentelemme'
+pageRef = '/how-we-work'
+weight = 30
+params = { num = '03', icon = 'how' }
+[[languages.fi.menus.main]]
+name = 'Tekoälyn aika'
+pageRef = '/ai-era'
+weight = 40
+params = { num = '04', icon = 'ai' }
+
+# ---------------------------------------------------------------- Russian
+[languages.ru]
+languageName = 'Русский'
+locale = 'ru'
+weight = 3
+[languages.ru.params]
+tagline = 'Инженерия уровня senior для сложных цифровых платформ'
+description = 'D1stack — небольшая инженерная команда, которая строит и модернизирует сложные цифровые платформы: от требований и архитектуры до реализации, тестирования и продакшена.'
+[languages.ru.params.cta]
+title = 'Сначала постройте правильную систему, потом стройте систему правильно.'
+lead = 'Если у вас есть платформа, которую нужно построить, обновить или интегрировать, — начнём с требований.'
+
+[[languages.ru.menus.main]]
+name = 'Кто мы'
+pageRef = '/'
+weight = 10
+params = { num = '01', icon = 'who' }
+[[languages.ru.menus.main]]
+name = 'Что мы делаем'
+pageRef = '/what-we-do'
+weight = 20
+params = { num = '02', icon = 'what' }
+[[languages.ru.menus.main]]
+name = 'Как мы работаем'
+pageRef = '/how-we-work'
+weight = 30
+params = { num = '03', icon = 'how' }
+[[languages.ru.menus.main]]
+name = 'Эпоха ИИ'
+pageRef = '/ai-era'
+weight = 40
+params = { num = '04', icon = 'ai' }

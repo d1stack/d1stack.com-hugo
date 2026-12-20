@@ -1,0 +1,55 @@
+{{ define "main" }}
+<section class="block">
+  <div class="eyebrow">{{ .Params.eyebrow }}</div>
+  <div class="accrule"></div>
+  <h1 class="h2">{{ .Title }}</h1>
+
+  {{- $caps := .Params.capabilities | default slice }}
+  {{- with index $caps 0 }}
+  <div class="feature">
+    <div>
+      <div class="num on">01</div>
+      <h3>{{ .title }}</h3>
+    </div>
+    <p>{{ .text }}</p>
+  </div>
+  {{- end }}
+
+  {{- with after 1 $caps }}
+  <div class="grid">
+    {{- range $i, $c := . }}
+    <div class="item{{ if $c.highlight }} on{{ end }}">
+      <div class="num{{ if $c.highlight }} on{{ end }}">{{ printf "%02d" (add $i 2) }}</div>
+      <h3>{{ $c.title }}</h3>
+      <p class="small">{{ $c.text }}</p>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- with .Params.caseStudy }}
+  <div class="savings">
+    <div class="savings-head">
+      <div>
+        <div class="num on">{{ .eyebrow }}</div>
+        <h3>{{ .title }}</h3>
+      </div>
+      <p class="body">{{ .body }}</p>
+    </div>
+    {{- with .bars }}
+    <div class="savings-chart" aria-label="{{ $.Params.caseStudy.chartLabel }}">
+      {{- range . }}
+      <div class="bar-row">
+        <div class="bar-label">{{ .label }}</div>
+        <div class="bar-track"><div class="bar-fill{{ if .muted }} muted{{ end }}" style="width:{{ .width }}%"></div></div>
+        <div class="bar-value">{{ .value }}</div>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+    <p class="saving-note"><strong>{{ .noteStrong }}</strong> {{ .note }}</p>
+  </div>
+  {{- end }}
+  {{ .Content }}
+</section>
+{{ end }}

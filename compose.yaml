@@ -1,0 +1,17 @@
+services:
+  hugo:
+    build: .
+    volumes:
+      - .:/app
+    working_dir: /app
+    ports:
+      - 1313:1313
+  claude:
+    build:
+      context: .
+      dockerfile: claude.Dockerfile
+    volumes:
+      - .:/app
+      - $HOME/.claude:/root/.claude
+      - $HOME/.claude.json:/root/.claude.json
+    working_dir: /app

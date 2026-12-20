@@ -1,0 +1,34 @@
+{{- $wordmark := site.Params.wordmark | default (upper site.Title) -}}
+<header class="topbar">
+  <a class="wordmark" href="{{ site.Home.RelPermalink }}">{{ $wordmark }}</a>
+  <button class="hamburger" type="button" aria-label="{{ T "openMenu" }}" aria-expanded="false" aria-controls="rail">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</header>
+
+<div class="scrim"></div>
+
+<nav class="rail" id="rail" aria-label="{{ T "mainNavigation" }}">
+  <div class="rail-top">
+    <a class="wordmark" href="{{ site.Home.RelPermalink }}">{{ $wordmark }}</a>
+    <button class="hamburger" type="button" aria-label="{{ T "closeMenu" }}" aria-controls="rail">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <ul class="nav">
+    {{- $page := . }}
+    {{- range site.Menus.main }}
+    {{- $current := or ($page.IsMenuCurrent "main" .) (and .Page (eq .Page $page)) }}
+    <li><a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>
+      {{ with .Params.icon }}{{ partials.Include "icon.html" . }}{{ end }}
+      <span>{{ with .Params.num }}<span class="n">{{ . }}</span>{{ end }}<span class="l">{{ .Name }}</span><span class="u"></span></span>
+    </a></li>
+    {{- end }}
+  </ul>
+  <div class="rail-foot">
+    {{ partials.Include "lang-switch.html" . }}
+    {{- with site.Params.domain }}
+    <div>{{ . }}</div>
+    {{- end }}
+  </div>
+</nav>
