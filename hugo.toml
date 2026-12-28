@@ -14,7 +14,7 @@ domain = 'd1stack.com'
 
 # ---------------------------------------------------------------- English
 [languages.en]
-languageName = 'English'
+label = 'English'
 locale = 'en'
 weight = 1
 [languages.en.params]
@@ -47,7 +47,7 @@ params = { num = '04', icon = 'ai' }
 
 # ---------------------------------------------------------------- Finnish
 [languages.fi]
-languageName = 'Suomi'
+label = 'Suomi'
 locale = 'fi'
 weight = 2
 [languages.fi.params]
@@ -80,7 +80,7 @@ params = { num = '04', icon = 'ai' }
 
 # ---------------------------------------------------------------- Russian
 [languages.ru]
-languageName = 'Русский'
+label = 'Русский'
 locale = 'ru'
 weight = 3
 [languages.ru.params]
